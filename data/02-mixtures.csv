@@ -1,0 +1,7 @@
+condition,excerpts,strong,review,weak
+human_conventional,38,0,0,38
+human_udio,38,28,8,2
+human_suno,38,29,0,9
+human_new_suno,40,31,0,9
+synthetic_alone,96,96,0,0
+synthetic_conventional,96,80,0,16
