@@ -1,6 +1,10 @@
 # AI music detection studies
 
-**IsThisSong.ai · 15 December 2026 · Aggregate tables, edition 1**
+**IsThisSong.ai · Aggregate tables for six studies**
+
+The [first four studies](https://isthissong.ai/research) examined historical recordings, human vocals over generated backing tracks, excerpt length and detector updates. Two follow-ups tested [vocal separation](https://isthissong.ai/research/ai-backing-tracks) and [detection on 10-second clips](https://isthissong.ai/research/ai-music-detection-10-second-clips).
+
+## Original collection · 15 December 2026
 
 [IsThisSong.ai](https://isthissong.ai/research) analyzed **51,717 recordings** from six sources. The table below shows the **16,362 recordings** originally set aside for evaluation. The evaluation set is included in the full collection. The counts describe archived detector versions and cannot establish the accuracy of the current service.
 
@@ -18,8 +22,6 @@
 
 The share flagged was similar for Udio (98.27%) and Sonauto (97.93%). Among the 92 Udio tracks without a strong flag, 83 went to review. Among the 42 Sonauto tracks without a strong flag, 41 had weak signals. The platform labels come from the collections. The analysis is retrospective.
 
-Read the [four research briefs](https://isthissong.ai/research) for methods, results and limitations.
-
 ## Data files
 
 | Study | What you can check | Download |
@@ -29,8 +31,10 @@ Read the [four research briefs](https://isthissong.ai/research) for methods, res
 | [02 · Human singing and generated backing](https://isthissong.ai/research#human-vocals) | Which mixes changed when the vocal stayed fixed | [Paired counts](data/02-pairs.csv) · [Mixes](data/02-mixtures.csv) |
 | [03 · Excerpt length](https://isthissong.ai/research#excerpt-length) | How the same recordings changed across five durations | [Durations](data/03-duration.csv) · [Paired changes](data/03-paired-change.csv) |
 | [04 · ACE Music v1 Flash](https://isthissong.ai/research#version-comparison) | How preparation and detector updates affected separate comparisons | [Preparation](data/04-preparation.csv) · [Versions](data/04-versions.csv) |
+| [05 · Human vocals and AI backing tracks](https://isthissong.ai/research/ai-backing-tracks) | Which signals disappeared in a mix and returned after vocal separation | [Recovery counts](data/05-vocal-separation.csv) |
+| [06 · Detection on 10-second clips](https://isthissong.ai/research/ai-music-detection-10-second-clips) | How often each detector version flagged the same openings | [Paired sample counts](data/06-10-second-clips.csv) |
 
-A **strong flag** is the highest of three signal categories. The others are **review** and **weak**. A flag describes the sound in the excerpt. It does not identify the songwriter or the singer. All three categories count toward the denominator.
+For IsThisSong.ai, only a **strong** signal counts as a flag. The other two categories are **review** and **weak**. A flag describes the sound in the excerpt. It does not identify the songwriter or the singer. For flag rates, the denominator includes all three scored categories. Study 05 also reports a separate platform test.
 
 ## Reading the tables
 
@@ -66,9 +70,27 @@ In [the paired comparison](data/03-paired-change.csv), both and neither refer to
 
 [Versions](data/04-versions.csv) holds preparation constant and compares up to the first 60 seconds of 48 reserved recordings from the 283. They came from the same publisher and production process as the development set. Five of the 48 files changed category between the two preparation procedures on v139. An additional control check found no new flags across 7,276 distinct inputs. This comparison does not count pre-existing errors.
 
+### 05 · Vocal separation · v159 · 18 December 2026
+
+[Table 3](https://isthissong.ai/research/ai-backing-tracks#table-3) follows the same 64 Sonauto instrumentals through two mixes. We changed the vocal take for each instrumental and kept the backing quieter than the voice. Of the 64 original openings, 32 drew a strong signal from IsThisSong.ai and 63 produced a definite match to Treblo’s platform. Each test follows its own set of initial positives.
+
+- `lost_on_mixing` counts original positives that disappeared when we added the voice.
+- `recovered` counts how many of those lost positives returned on the extracted backing.
+- `further_losses` counts original positives that survived mixing and disappeared after separation.
+
+IsThisSong.ai recovered 7 of 21 lost signals with the first vocal pairing and 2 of 19 with the second. The two groups overlapped. In a follow-up analysis of the 18 instrumentals that lost a signal in both mixes, 6 signals returned with the first pairing and 1 with the second.
+
+### 06 · Detection on 10-second clips · v167 and v168 · 20 December 2026
+
+[Table 1](https://isthissong.ai/research/ai-music-detection-10-second-clips#primary) compares both versions on the first 10 seconds of each recording. Of 631 recordings, one generated clip and one archival clip yielded no score. The CSV reports the remaining 234 generated clips and 395 archival clips.
+
+On the generated clips, v168 kept all 19 flags from v167 and added 189. Both versions flagged the same two archival clips. We treat these as possible false alarms because the release dates alone cannot establish how the recordings were made.
+
+We selected generators that earlier tests rarely covered or often missed. Only 26 of the 234 generated clips carried one of the four platform labels in the v139 evaluation. That evaluation used up to five minutes per recording. Differences in both the music and the excerpt length prevent a direct comparison of the two rates.
+
 ## Sources and citation
 
-See [source collections](SOURCES.md) and [BibTeX entries](CITATION.bib). Cite the individual study and this table edition. For example, IsThisSong.ai (2026). *Human singing over generated backing tracks*. Research brief 2026-02, 15 December 2026. Aggregate tables, edition 1.
+See [source collections](SOURCES.md) and [BibTeX entries](CITATION.bib). Cite the individual study and the repository revision you used. The eight CSV files for the original collection and Studies 01–04 are unchanged from [aggregate tables, edition 1](https://github.com/isthis-labs/ai-music-research/tree/eb5a95f7f028d0c7a701583dc37df0686d77a147).
 
 ## Disclosure and scope
 
