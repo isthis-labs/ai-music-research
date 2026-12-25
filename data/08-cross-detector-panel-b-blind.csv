@@ -1,0 +1,8 @@
+mode,detector,n,ai_n,human_n,tp,fn,fp,tn,tpr_pct,fpr_pct,precision_pct,f1,balanced_acc_pct
+pcm10,IsThisSong.ai (v168),979,371,608,356,15,5,603,96.0,0.8,98.6,0.973,97.6
+pcm10,SONICS SpecTTTra alpha-120s (tiled),979,371,608,125,246,139,469,33.7,22.9,47.3,0.394,55.4
+pcm10,SONICS SpecTTTra beta-5s,979,371,608,60,311,45,563,16.2,7.4,57.1,0.252,54.4
+pcm10,Deezer ISMIR 2025 Fakeprint LR,979,371,608,46,325,11,597,12.4,1.8,80.7,0.215,55.3
+aac10,IsThisSong.ai (v168),979,371,608,337,34,5,603,90.8,0.8,98.5,0.945,95.0
+aac10,SONICS SpecTTTra beta-5s,979,371,608,64,307,43,565,17.3,7.1,59.8,0.268,55.1
+aac10,Deezer ISMIR 2025 Fakeprint LR,979,371,608,41,330,12,596,11.1,2.0,77.4,0.193,54.5

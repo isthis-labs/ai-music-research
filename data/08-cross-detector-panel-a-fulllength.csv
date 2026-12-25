@@ -1,0 +1,6 @@
+cohort,detector,n,ai_n,human_n,tp,fn,fp,tn,tpr_pct,fpr_pct,precision_pct,f1,balanced_acc_pct
+raw_fulllength_100,"IsThisSong.ai (v171, 30s baseline ref)",100,50,50,50,0,0,50,100.0,0.0,100.0,1.0,100.0
+raw_fulllength_100,SONICS SpecTTTra alpha-120s (circular tile),100,50,50,32,18,14,36,64.0,28.0,69.6,0.667,68.0
+raw_fulllength_100,SONICS SpecTTTra alpha-120s (zero-pad),100,50,50,38,12,24,26,76.0,48.0,61.3,0.679,64.0
+raw_fulllength_100,Deezer ISMIR 2025 Fakeprint LR (full-length),100,50,50,27,23,9,41,54.0,18.0,75.0,0.628,68.0
+raw_fulllength_100,SONICS SpecTTTra beta-5s (center 5s),100,50,50,23,27,6,44,46.0,12.0,79.3,0.582,67.0
